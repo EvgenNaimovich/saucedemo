@@ -64,3 +64,6 @@ venv.bak/
 .DS_Store
 .DS_Store?
 Thumbs.db
+
+#Allure
+allure-results/
