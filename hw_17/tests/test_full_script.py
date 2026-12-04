@@ -1,4 +1,6 @@
 import pytest
+
+from config.settings import SAUSEDEMO_PASSWORD, SAUSEDEMO_USERNAME
 from hw_17.pages.login_page import LoginPage
 
 
@@ -13,7 +15,7 @@ def test_checkout_success(driver):
     checkout_page = (
         login_page
         .open_login_page()
-        .login("standard_user", "secret_sauce")
+        .login(SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD)
         .add_to_cart(product_name)
         .click_cart_button()
         .wait_to_be_displayed()

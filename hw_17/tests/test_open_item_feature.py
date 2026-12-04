@@ -1,5 +1,6 @@
 import pytest
 
+from config.settings import SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD
 from hw_17.pages.login_page import LoginPage
 
 @pytest.mark.advanced
@@ -16,7 +17,7 @@ def test_open_item_feature(driver, item_name, expected):
     product_name = (
         login_page
         .open_login_page()
-        .login("standard_user", "secret_sauce")
+        .login(SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD)
         .open_item_feature(item_name)
     ).wait_loaded_item_page()
 

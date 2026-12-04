@@ -1,6 +1,7 @@
 import pytest
 import allure
 
+from config.settings import SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD
 from hw_17.pages.login_page import LoginPage
 
 
@@ -19,7 +20,7 @@ def test_checkout_success(driver):
         checkout_page = (
             login_page
             .open_login_page()
-            .login("standard_user", "secret_sauce")
+            .login(SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD)
             .add_to_cart(product_name)
             .click_cart_button()
             .wait_to_be_displayed()
@@ -54,7 +55,7 @@ def test_checkout_empty_fields(driver):
         checkout_page = (
             login_page
             .open_login_page()
-            .login("standard_user", "secret_sauce")
+            .login(SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD)
             .add_to_cart(product_name)
             .click_cart_button()
             .wait_to_be_displayed()
@@ -86,7 +87,7 @@ def test_checkout_without_postal_code(driver):
         checkout_page = (
             login_page
             .open_login_page()
-            .login("standard_user", "secret_sauce")
+            .login(SAUSEDEMO_USERNAME, SAUSEDEMO_PASSWORD)
             .add_to_cart(product_name)
             .click_cart_button()
             .wait_to_be_displayed()
